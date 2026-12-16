@@ -32,18 +32,18 @@
             txtName = new TextBox();
             txtPetName = new TextBox();
             lblPetName = new Label();
-            this.lblReservationDate = new Label();
-            this.lblReservationFor = new Label();
-            this.dtpReservationDate = new DateTimePicker();
-            this.cboReservationFor = new ComboBox();
-            AcceptButton = new Button();
-            CancelButton = new Button();
+            btnCancel = new Button();
+            label3 = new Label();
+            comboBox2 = new ComboBox();
+            dtpReservationDate = new DateTimePicker();
+            label1 = new Label();
+            btnSubmit = new Button();
             SuspendLayout();
             // 
             // lblName
             // 
             lblName.AutoSize = true;
-            lblName.Location = new Point(31, 43);
+            lblName.Location = new Point(31, 40);
             lblName.Name = "lblName";
             lblName.Size = new Size(63, 25);
             lblName.TabIndex = 4;
@@ -51,7 +51,7 @@
             // 
             // txtName
             // 
-            txtName.Location = new Point(131, 40);
+            txtName.Location = new Point(131, 37);
             txtName.MaxLength = 150;
             txtName.Name = "txtName";
             txtName.Size = new Size(395, 31);
@@ -59,7 +59,7 @@
             // 
             // txtPetName
             // 
-            txtPetName.Location = new Point(131, 80);
+            txtPetName.Location = new Point(131, 77);
             txtPetName.MaxLength = 150;
             txtPetName.Name = "txtPetName";
             txtPetName.Size = new Size(395, 31);
@@ -68,74 +68,77 @@
             // lblPetName
             // 
             lblPetName.AutoSize = true;
-            lblPetName.Location = new Point(31, 83);
+            lblPetName.Location = new Point(31, 80);
             lblPetName.Name = "lblPetName";
             lblPetName.Size = new Size(92, 25);
             lblPetName.TabIndex = 6;
             lblPetName.Text = "Pet Name:";
             // 
-            // lblReservationDate
+            // btnCancel
             // 
-            this.lblReservationDate.AutoSize = true;
-            this.lblReservationDate.Location = new Point(31, 123);
-            this.lblReservationDate.Name = "lblReservationDate";
-            this.lblReservationDate.Size = new Size(149, 25);
-            this.lblReservationDate.TabIndex = 8;
-            this.lblReservationDate.Text = "Reservation Date:";
+            btnCancel.Location = new Point(340, 230);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(112, 34);
+            btnCancel.TabIndex = 15;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
-            // lblReservationFor
+            // label3
             // 
-            this.lblReservationFor.AutoSize = true;
-            this.lblReservationFor.Location = new Point(31, 166);
-            this.lblReservationFor.Name = "lblReservationFor";
-            this.lblReservationFor.Size = new Size(138, 25);
-            this.lblReservationFor.TabIndex = 10;
-            this.lblReservationFor.Text = "Reservation For:";
+            label3.AutoSize = true;
+            label3.Location = new Point(31, 123);
+            label3.Name = "label3";
+            label3.Size = new Size(138, 25);
+            label3.TabIndex = 16;
+            label3.Text = "Reservation For:";
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(175, 120);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(351, 33);
+            comboBox2.TabIndex = 17;
             // 
             // dtpReservationDate
             // 
-            this.dtpReservationDate.Location = new Point(186, 120);
-            this.dtpReservationDate.Name = "dtpReservationDate";
-            this.dtpReservationDate.Size = new Size(340, 31);
-            this.dtpReservationDate.TabIndex = 12;
+            dtpReservationDate.Location = new Point(186, 163);
+            dtpReservationDate.Name = "dtpReservationDate";
+            dtpReservationDate.Size = new Size(340, 31);
+            dtpReservationDate.TabIndex = 18;
             // 
-            // cboReservationFor
+            // label1
             // 
-            this.cboReservationFor.FormattingEnabled = true;
-            this.cboReservationFor.Location = new Point(186, 160);
-            this.cboReservationFor.Name = "cboReservationFor";
-            this.cboReservationFor.Size = new Size(340, 33);
-            this.cboReservationFor.TabIndex = 13;
+            label1.AutoSize = true;
+            label1.Location = new Point(31, 165);
+            label1.Name = "label1";
+            label1.Size = new Size(149, 25);
+            label1.TabIndex = 19;
+            label1.Text = "Reservation Date:";
             // 
-            // AcceptButton
+            // btnSubmit
             // 
-            AcceptButton.Location = new Point(130, 230);
-            AcceptButton.Name = "AcceptButton";
-            AcceptButton.Size = new Size(112, 34);
-            AcceptButton.TabIndex = 14;
-            AcceptButton.Text = "button1";
-            AcceptButton.UseVisualStyleBackColor = true;
-            // 
-            // CancelButton
-            // 
-            CancelButton.Location = new Point(340, 230);
-            CancelButton.Name = "CancelButton";
-            CancelButton.Size = new Size(112, 34);
-            CancelButton.TabIndex = 15;
-            CancelButton.Text = "button2";
-            CancelButton.UseVisualStyleBackColor = true;
+            btnSubmit.Location = new Point(131, 230);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.Size = new Size(112, 34);
+            btnSubmit.TabIndex = 20;
+            btnSubmit.Text = "Submit";
+            btnSubmit.UseVisualStyleBackColor = true;
+            btnSubmit.Click += btnSubmit_Click;
             // 
             // ReservationForm
             // 
+            AcceptButton = btnSubmit;
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(578, 294);
-            Controls.Add(CancelButton);
-            Controls.Add(AcceptButton);
-            Controls.Add(this.cboReservationFor);
-            Controls.Add(this.dtpReservationDate);
-            Controls.Add(this.lblReservationFor);
-            Controls.Add(this.lblReservationDate);
+            Controls.Add(btnSubmit);
+            Controls.Add(label1);
+            Controls.Add(dtpReservationDate);
+            Controls.Add(comboBox2);
+            Controls.Add(label3);
+            Controls.Add(btnCancel);
             Controls.Add(txtPetName);
             Controls.Add(lblPetName);
             Controls.Add(txtName);
@@ -160,6 +163,11 @@
         private DateTimePicker dateTimePicker1;
         private ComboBox comboBox1;
         private Button button1;
-        private Button CancelButton;
+        private Button btnCancel;
+        private Label label3;
+        private ComboBox comboBox2;
+        private DateTimePicker dtpReservationDate;
+        private Button btnSubmit;
+        private Label label4;
     }
 }

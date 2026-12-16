@@ -17,7 +17,10 @@ namespace PGMS_Form
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
-
+            using (var form = new ReservationForm())
+            {
+                form.ShowDialog();
+            }
         }
 
         private void btnShop_Click(object sender, EventArgs e)
