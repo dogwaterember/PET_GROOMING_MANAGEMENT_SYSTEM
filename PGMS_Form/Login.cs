@@ -19,6 +19,13 @@ namespace PGMS_Form
 
         private void userBtn_Click(object sender, EventArgs e)
         {
+            // ask for hardcoded key
+            using (var prompt = new AdminKeyForm())
+            {
+                if (prompt.ShowDialog(this) != DialogResult.OK)
+                    return;
+            }
+
             Hide();
             using (var dashboard = new UserDashboard())
             {

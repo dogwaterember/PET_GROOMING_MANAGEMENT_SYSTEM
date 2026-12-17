@@ -35,10 +35,10 @@
             // 
             // adminBtn
             // 
-            adminBtn.Location = new Point(239, 136);
-            adminBtn.Margin = new Padding(15);
+            adminBtn.Location = new Point(167, 82);
+            adminBtn.Margin = new Padding(10, 9, 10, 9);
             adminBtn.Name = "adminBtn";
-            adminBtn.Size = new Size(112, 34);
+            adminBtn.Size = new Size(78, 20);
             adminBtn.TabIndex = 0;
             adminBtn.Text = "Admin";
             adminBtn.UseVisualStyleBackColor = true;
@@ -49,19 +49,19 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(165, 10);
-            label1.Margin = new Padding(15);
+            label1.Location = new Point(116, 6);
+            label1.Margin = new Padding(10, 9, 10, 9);
             label1.Name = "label1";
-            label1.Size = new Size(265, 32);
+            label1.Size = new Size(171, 21);
             label1.TabIndex = 2;
             label1.Text = "Choose a login method";
             // 
             // userBtn
             // 
-            userBtn.Location = new Point(239, 72);
-            userBtn.Margin = new Padding(15);
+            userBtn.Location = new Point(167, 43);
+            userBtn.Margin = new Padding(10, 9, 10, 9);
             userBtn.Name = "userBtn";
-            userBtn.Size = new Size(112, 34);
+            userBtn.Size = new Size(78, 20);
             userBtn.TabIndex = 3;
             userBtn.Text = "User";
             userBtn.UseVisualStyleBackColor = true;
@@ -69,13 +69,15 @@
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(578, 194);
+            ClientSize = new Size(405, 116);
             Controls.Add(userBtn);
             Controls.Add(label1);
             Controls.Add(adminBtn);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "Login";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Pet Grooming Management System";
             ResumeLayout(false);
             PerformLayout();
