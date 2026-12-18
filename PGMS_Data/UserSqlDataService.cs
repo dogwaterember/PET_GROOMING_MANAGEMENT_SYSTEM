@@ -1,5 +1,4 @@
-﻿using System.Data;
-using Microsoft.Data.SqlClient;
+﻿using MySqlConnector;
 
 namespace PGMS_Data
 {
@@ -9,12 +8,12 @@ namespace PGMS_Data
         public User? RetrieveUserByUsername(string username)
         {
             const string sql = @"SELECT UserID, Username, PasswordHash, PasswordSalt, Role
-                                 FROM dbo.Users
+                                 FROM Users
                                  WHERE Username = @Username;";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.Add("@Username", MySqlDbType.VarChar, 50).Value = username;
             conn.Open();
 
             using var reader = cmd.ExecuteReader();
@@ -34,26 +33,26 @@ namespace PGMS_Data
         // Used by register so we can show a friendly "already taken" message.
         public bool DoesUsernameExist(string username)
         {
-            const string sql = "SELECT COUNT(1) FROM dbo.Users WHERE Username = @Username;";
+            const string sql = "SELECT COUNT(1) FROM Users WHERE Username = @Username;";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.Add("@Username", MySqlDbType.VarChar, 50).Value = username;
             conn.Open();
 
-            return (int)cmd.ExecuteScalar()! > 0;
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
         }
 
         // Used on startup to decide whether the default admin needs creating.
         public bool DoesAnyAdminExist()
         {
-            const string sql = "SELECT COUNT(1) FROM dbo.Users WHERE Role = 'Admin';";
+            const string sql = "SELECT COUNT(1) FROM Users WHERE Role = 'Admin';";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
             conn.Open();
 
-            return (int)cmd.ExecuteScalar()! > 0;
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
         }
 
         public bool AddUser(User user)
@@ -61,23 +60,23 @@ namespace PGMS_Data
             if (user == null)
                 return false;
 
-            const string sql = @"INSERT INTO dbo.Users (Username, PasswordHash, PasswordSalt, Role)
+            const string sql = @"INSERT INTO Users (Username, PasswordHash, PasswordSalt, Role)
                                  VALUES (@Username, @PasswordHash, @PasswordSalt, @Role);";
 
             try
             {
-                using var conn = new SqlConnection(DbConfig.ConnectionString);
-                using var cmd = new SqlCommand(sql, conn);
+                using var conn = new MySqlConnection(DbConfig.ConnectionString);
+                using var cmd = new MySqlCommand(sql, conn);
 
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = user.Username;
-                cmd.Parameters.Add("@PasswordHash", SqlDbType.VarBinary, 32).Value = user.PasswordHash;
-                cmd.Parameters.Add("@PasswordSalt", SqlDbType.VarBinary, 16).Value = user.PasswordSalt;
-                cmd.Parameters.Add("@Role", SqlDbType.NVarChar, 10).Value = user.Role;
+                cmd.Parameters.Add("@Username", MySqlDbType.VarChar, 50).Value = user.Username;
+                cmd.Parameters.Add("@PasswordHash", MySqlDbType.VarBinary, 32).Value = user.PasswordHash;
+                cmd.Parameters.Add("@PasswordSalt", MySqlDbType.VarBinary, 16).Value = user.PasswordSalt;
+                cmd.Parameters.Add("@Role", MySqlDbType.VarChar, 10).Value = user.Role;
 
                 conn.Open();
                 return cmd.ExecuteNonQuery() == 1;
             }
-            catch (SqlException)
+            catch (MySqlException)
             {
                 // Includes the UNIQUE violation; Logic decides what message to show.
                 return false;

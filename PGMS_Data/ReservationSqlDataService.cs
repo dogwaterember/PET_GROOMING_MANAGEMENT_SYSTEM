@@ -1,21 +1,21 @@
-﻿using System.Data;
-using Microsoft.Data.SqlClient;
+﻿using MySqlConnector;
 
 namespace PGMS_Data
 {
+    // Class name kept so the Logic layer doesn't need to change.
     public class ReservationSqlDataService
     {
-        // Feeds the service dropdown (replaces the hardcoded array).
+        // Feeds the service dropdown.
         public List<ServiceType> RetrieveAllServiceTypes()
         {
             var results = new List<ServiceType>();
 
             const string sql = @"SELECT ServiceTypeID, ServiceName
-                                 FROM dbo.ServiceTypes
+                                 FROM ServiceTypes
                                  ORDER BY ServiceTypeID;";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
             conn.Open();
 
             using var reader = cmd.ExecuteReader();
@@ -36,28 +36,27 @@ namespace PGMS_Data
             if (reservation == null)
                 return false;
 
-            const string sql = @"INSERT INTO dbo.Reservations
+            const string sql = @"INSERT INTO Reservations
                                     (ReserveName, PetName, ServiceTypeID, ReservationDate)
                                  VALUES
                                     (@ReserveName, @PetName, @ServiceTypeID, @ReservationDate);";
 
             try
             {
-                using var conn = new SqlConnection(DbConfig.ConnectionString);
-                using var cmd = new SqlCommand(sql, conn);
+                using var conn = new MySqlConnection(DbConfig.ConnectionString);
+                using var cmd = new MySqlCommand(sql, conn);
 
-                cmd.Parameters.Add("@ReserveName", SqlDbType.NVarChar, 150).Value = reservation.ReserveName.Trim();
-                cmd.Parameters.Add("@PetName", SqlDbType.NVarChar, 150).Value = reservation.PetName.Trim();
-                cmd.Parameters.Add("@ServiceTypeID", SqlDbType.Int).Value = reservation.ServiceTypeID;
-                cmd.Parameters.Add("@ReservationDate", SqlDbType.Date).Value = reservation.ReservationDate.Date;
+                cmd.Parameters.Add("@ReserveName", MySqlDbType.VarChar, 150).Value = reservation.ReserveName.Trim();
+                cmd.Parameters.Add("@PetName", MySqlDbType.VarChar, 150).Value = reservation.PetName.Trim();
+                cmd.Parameters.Add("@ServiceTypeID", MySqlDbType.Int32).Value = reservation.ServiceTypeID;
+                cmd.Parameters.Add("@ReservationDate", MySqlDbType.Date).Value = reservation.ReservationDate.Date;
 
                 conn.Open();
                 return cmd.ExecuteNonQuery() == 1;
             }
-            catch (SqlException)
+            catch (MySqlException)
             {
-                // Same idea as the old IOException catch: tell the caller "it failed"
-                // and let the Logic layer decide what message to show.
+                // Tell the caller "it failed" and let the Logic layer pick the message.
                 return false;
             }
         }
@@ -69,12 +68,12 @@ namespace PGMS_Data
 
             const string sql = @"SELECT r.ReservationID, r.ReserveName, r.PetName,
                                         r.ServiceTypeID, s.ServiceName, r.ReservationDate
-                                 FROM dbo.Reservations r
-                                 INNER JOIN dbo.ServiceTypes s ON s.ServiceTypeID = r.ServiceTypeID
+                                 FROM Reservations r
+                                 INNER JOIN ServiceTypes s ON s.ServiceTypeID = r.ServiceTypeID
                                  ORDER BY r.ReservationDate, r.ReservationID;";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
             conn.Open();
 
             using var reader = cmd.ExecuteReader();
@@ -94,17 +93,17 @@ namespace PGMS_Data
             return results;
         }
 
-        // Replaces DoesReservationNumberExists from the JSON service.
         public bool DoesReservationExist(int reservationId)
         {
-            const string sql = "SELECT COUNT(1) FROM dbo.Reservations WHERE ReservationID = @Id;";
+            const string sql = "SELECT COUNT(1) FROM Reservations WHERE ReservationID = @Id;";
 
-            using var conn = new SqlConnection(DbConfig.ConnectionString);
-            using var cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.Add("@Id", SqlDbType.Int).Value = reservationId;
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.Add("@Id", MySqlDbType.Int32).Value = reservationId;
             conn.Open();
 
-            return (int)cmd.ExecuteScalar()! > 0;
+            // MySQL's COUNT returns a 64-bit number, so convert instead of casting.
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
         }
     }
 }
