@@ -30,19 +30,15 @@ namespace PGMS_Form
             txtPassword.Clear();
 
             Hide();
-            if (result.Account.Role == UserLogic.RoleAdmin)
+            // dashboard set to open based on the returned result (role)
+            Form dashboard = result.Account.Role == UserLogic.RoleAdmin
+                ? new AdminDashboard()
+                : new UserDashboard();
+
+            using (dashboard)
             {
-                using (var dashboard = new AdminDashboard())
-                {
-                    dashboard.ShowDialog();
-                }
-            }
-            else
-            {
-                using (var dashboard = new UserDashboard())
-                {
-                    dashboard.ShowDialog();
-                }
+                dashboard.Text += $" ({result.Account.Username})";
+                dashboard.ShowDialog();
             }
             Show();
         }
