@@ -2,7 +2,7 @@
 
 namespace PGMS_Data
 {
-    public class UserSqlDataService
+    public class UserDataService
     {
         // Returns null when no such user exists. Used by login.
         public User? RetrieveUserByUsername(string username)

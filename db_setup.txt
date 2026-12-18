@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS pgms
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+
+USE pgms;
+
+CREATE TABLE IF NOT EXISTS ServiceTypes (
+    ServiceTypeID INT AUTO_INCREMENT PRIMARY KEY,
+    ServiceName   VARCHAR(150) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Reservations (
+    ReservationID   INT AUTO_INCREMENT PRIMARY KEY,
+    ReserveName     VARCHAR(150) NOT NULL,
+    PetName         VARCHAR(150) NOT NULL,
+    ServiceTypeID   INT NOT NULL,
+    ReservationDate DATE NOT NULL,
+    Status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    CONSTRAINT FK_Reservations_ServiceTypes
+        FOREIGN KEY (ServiceTypeID) REFERENCES ServiceTypes (ServiceTypeID)
+) ENGINE=InnoDB;
+
+INSERT INTO ServiceTypes (ServiceName) VALUES
+    ('Bath & Blowdry'),
+    ('Full Grooming Package'),
+    ('Basic Hygiene Groom'),
+    ('Haircut / Trim Services'),
+    ('Dematting Service');
+
+CREATE TABLE IF NOT EXISTS Users (
+    UserID       INT AUTO_INCREMENT PRIMARY KEY,
+    Username     VARCHAR(50)  NOT NULL UNIQUE,
+    PasswordHash VARBINARY(32) NOT NULL,
+    PasswordSalt VARBINARY(16) NOT NULL,
+    Role         VARCHAR(10)  NOT NULL
+) ENGINE=InnoDB;

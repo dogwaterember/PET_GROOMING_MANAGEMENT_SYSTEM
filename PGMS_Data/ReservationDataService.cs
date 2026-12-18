@@ -2,8 +2,7 @@
 
 namespace PGMS_Data
 {
-    // Class name kept so the Logic layer doesn't need to change.
-    public class ReservationSqlDataService
+    public class ReservationDataService
     {
         // Feeds the service dropdown.
         public List<ServiceType> RetrieveAllServiceTypes()
@@ -67,7 +66,7 @@ namespace PGMS_Data
             var results = new List<Reservation>();
 
             const string sql = @"SELECT r.ReservationID, r.ReserveName, r.PetName,
-                                        r.ServiceTypeID, s.ServiceName, r.ReservationDate
+                                        r.ServiceTypeID, s.ServiceName, r.ReservationDate, r.Status
                                  FROM Reservations r
                                  INNER JOIN ServiceTypes s ON s.ServiceTypeID = r.ServiceTypeID
                                  ORDER BY r.ReservationDate, r.ReservationID;";
@@ -86,7 +85,8 @@ namespace PGMS_Data
                     PetName = reader.GetString(2),
                     ServiceTypeID = reader.GetInt32(3),
                     ServiceName = reader.GetString(4),
-                    ReservationDate = reader.GetDateTime(5)
+                    ReservationDate = reader.GetDateTime(5),
+                    Status = reader.GetString(6)
                 });
             }
 
@@ -104,6 +104,44 @@ namespace PGMS_Data
 
             // MySQL's COUNT returns a 64-bit number, so convert instead of casting.
             return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+
+        // Returns the current status, or null if the reservation doesn't exist.
+        // The Logic layer uses this to check that a status change is allowed.
+        public string? RetrieveStatus(int reservationId)
+        {
+            const string sql = "SELECT Status FROM Reservations WHERE ReservationID = @Id;";
+
+            using var conn = new MySqlConnection(DbConfig.ConnectionString);
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.Add("@Id", MySqlDbType.Int32).Value = reservationId;
+            conn.Open();
+
+            return cmd.ExecuteScalar() as string;
+        }
+
+        // Writes the new status. Returns true if exactly one row changed.
+        public bool UpdateStatus(int reservationId, string newStatus)
+        {
+            const string sql = @"UPDATE Reservations
+                                 SET Status = @Status
+                                 WHERE ReservationID = @Id;";
+
+            try
+            {
+                using var conn = new MySqlConnection(DbConfig.ConnectionString);
+                using var cmd = new MySqlCommand(sql, conn);
+
+                cmd.Parameters.Add("@Status", MySqlDbType.VarChar, 20).Value = newStatus;
+                cmd.Parameters.Add("@Id", MySqlDbType.Int32).Value = reservationId;
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() == 1;
+            }
+            catch (MySqlException)
+            {
+                return false;
+            }
         }
     }
 }

@@ -12,5 +12,6 @@ namespace PGMS_Data
         public int ServiceTypeID { get; set; }
         public string ServiceName { get; set; } = string.Empty; // display only, filled when reading
         public DateTime ReservationDate { get; set; }
+        public string Status { get; set; } = "Pending";
     }
 }

@@ -9,6 +9,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PGMS_Logic", "PGMS_Logic\PG
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PGMS_Form", "PGMS_Form\PGMS_Form.csproj", "{7A26F3A2-3A43-4F41-8377-8602811CD9A3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "setup_files", "setup_files", "{DE641206-A812-42BD-9C3A-D0BF70F86677}"
+	ProjectSection(SolutionItems) = preProject
+		db_setup.txt = db_setup.txt
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

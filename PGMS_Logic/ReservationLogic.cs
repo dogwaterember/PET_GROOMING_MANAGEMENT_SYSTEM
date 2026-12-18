@@ -4,7 +4,7 @@ namespace PGMS_Logic
 {
     public class ReservationLogic
     {
-        private readonly ReservationSqlDataService _dataService = new ReservationSqlDataService();
+        private readonly ReservationDataService _dataService = new ReservationDataService();
 
         // Loaded from SQL. The form only ever sees the names; the IDs stay in this layer.
         private List<ServiceType> _serviceTypes = new List<ServiceType>();
