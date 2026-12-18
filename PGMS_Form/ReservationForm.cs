@@ -6,7 +6,6 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace PGMS_Form
 {
@@ -21,12 +20,16 @@ namespace PGMS_Form
             // validate function checks to ensure minimum date is the current day
             dtpReservationDate.MinDate = DateTime.Today;
 
-            // Fetch combobox list from ReservationLogic.cs - todo: have it in a table in MSSQL instead
-            cboReservationFor.Items.AddRange(_logic.GetServiceTypes().ToArray());
+            // Service list now comes from SQL via fetching through the logic layer 
+            var load = _logic.LoadServiceTypes();
+            if (!load.Success) // if services aren't loaded, show error
+            {
+                MessageBox.Show(load.Message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnSubmit.Enabled = false; // then disable submit button
+            }
 
-
+            cboReservationFor.Items.AddRange(_logic.GetServiceTypeNames().ToArray());
         }
-
         private void btnSubmit_Click(object sender, EventArgs e)
         {
             string petName = txtPetName.Text;

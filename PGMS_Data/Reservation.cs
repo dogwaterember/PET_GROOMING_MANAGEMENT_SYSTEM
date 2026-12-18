@@ -6,10 +6,11 @@ namespace PGMS_Data
 {
     public class Reservation
     {
-        public string ReservationID { get; set; } = string.Empty;
+        public int ReservationID { get; set; }
         public string ReserveName { get; set; } = string.Empty;
         public string PetName { get; set; } = string.Empty;
-        public string ReservationDate { get; set; } = string.Empty;
-        public string ServiceType { get; set; } = string.Empty;
+        public int ServiceTypeID { get; set; }
+        public string ServiceName { get; set; } = string.Empty; // display only, filled when reading
+        public DateTime ReservationDate { get; set; }
     }
 }

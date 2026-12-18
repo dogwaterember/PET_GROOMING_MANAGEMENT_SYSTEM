@@ -1,25 +1,31 @@
-﻿using System.Globalization;
-using PGMS_Data;
+﻿using PGMS_Data;
 
 namespace PGMS_Logic
 {
     public class ReservationLogic
     {
-        private readonly ReservationJsonDataService _dataService = new ReservationJsonDataService();
+        private readonly ReservationSqlDataService _dataService = new ReservationSqlDataService();
 
-        private static readonly string[] _serviceTypes =
-        {
-            "Bath & Blowdry",
-            "Full Grooming Package",
-            "Basic Hygiene Groom",
-            "Haircut / Trim Services",
-            "Dematting Service",
-            "Additional Services"
-        };
+        // Loaded from SQL. The form only ever sees the names; the IDs stay in this layer.
+        private List<ServiceType> _serviceTypes = new List<ServiceType>();
 
-        public IReadOnlyList<string> GetServiceTypes()
+        // Call once when the form opens. The form shows the message if it fails.
+        public (bool Success, string Message) LoadServiceTypes()
         {
-            return _serviceTypes;
+            try
+            {
+                _serviceTypes = _dataService.RetrieveAllServiceTypes();
+                return (true, string.Empty);
+            }
+            catch (Exception)
+            {
+                return (false, "Could not connect to the database. Please try again later.");
+            }
+        }
+
+        public IReadOnlyList<string> GetServiceTypeNames()
+        {
+            return _serviceTypes.Select(s => s.ServiceName).ToList();
         }
 
         // The form calls this first before the confirmation prompt.
@@ -31,7 +37,7 @@ namespace PGMS_Logic
             if (string.IsNullOrWhiteSpace(parentName))
                 return (false, "Please enter your name.");
 
-            if (string.IsNullOrWhiteSpace(serviceType) || !_serviceTypes.Contains(serviceType))
+            if (string.IsNullOrWhiteSpace(serviceType) || !_serviceTypes.Any(s => s.ServiceName == serviceType))
                 return (false, "Please choose a grooming service.");
 
             if (reservationDate.Date < DateTime.Today)
@@ -47,12 +53,15 @@ namespace PGMS_Logic
             if (!check.IsValid)
                 return (false, check.Message);
 
+            // Validate already confirmed this name exists, so First() is safe.
+            ServiceType chosen = _serviceTypes.First(s => s.ServiceName == serviceType);
+
             var reservation = new Reservation
             {
                 PetName = petName.Trim(),
                 ReserveName = parentName.Trim(),
-                ServiceType = serviceType!,
-                ReservationDate = reservationDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)
+                ServiceTypeID = chosen.ServiceTypeID,
+                ReservationDate = reservationDate.Date
             };
 
             bool saved = _dataService.AddReservation(reservation);
