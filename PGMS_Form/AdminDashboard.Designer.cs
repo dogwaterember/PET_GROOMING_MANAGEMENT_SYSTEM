@@ -26,6 +26,8 @@
             btnCancelReservation = new Button();
             lblCount = new Label();
             btnClose = new Button();
+            btnInventory = new Button();
+            btnSales = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvReservations).BeginInit();
             SuspendLayout();
             // 
@@ -126,6 +128,26 @@
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
             // 
+            // btnInventory
+            // 
+            btnInventory.Location = new Point(578, 11);
+            btnInventory.Name = "btnInventory";
+            btnInventory.Size = new Size(110, 25);
+            btnInventory.TabIndex = 9;
+            btnInventory.Text = "Inventory";
+            btnInventory.UseVisualStyleBackColor = true;
+            btnInventory.Click += btnInventory_Click;
+            // 
+            // btnSales
+            // 
+            btnSales.Location = new Point(698, 11);
+            btnSales.Name = "btnSales";
+            btnSales.Size = new Size(110, 25);
+            btnSales.TabIndex = 10;
+            btnSales.Text = "Sales Report";
+            btnSales.UseVisualStyleBackColor = true;
+            btnSales.Click += btnSales_Click;
+            // 
             // AdminDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -133,6 +155,8 @@
             CancelButton = btnClose;
             ClientSize = new Size(820, 440);
             Controls.Add(btnClose);
+            Controls.Add(btnSales);
+            Controls.Add(btnInventory);
             Controls.Add(lblCount);
             Controls.Add(btnCancelReservation);
             Controls.Add(btnComplete);
@@ -161,6 +185,8 @@
         private Button btnConfirm;
         private Button btnComplete;
         private Button btnCancelReservation;
+        private Button btnInventory;
+        private Button btnSales;
         private Label lblCount;
         private Button btnClose;
     }

@@ -149,6 +149,22 @@ namespace PGMS_Form
 
         // ---------- Event handlers ----------
 
+        private void btnInventory_Click(object sender, EventArgs e)
+        {
+            using (var form = new InventoryForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+        private void btnSales_Click(object sender, EventArgs e)
+        {
+            using (var form = new SalesForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void btnConfirm_Click(object sender, EventArgs e)
         {
             ApplyStatus(ReservationLogic.StatusConfirmed);
