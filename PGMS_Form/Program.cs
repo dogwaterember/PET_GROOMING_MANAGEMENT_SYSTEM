@@ -21,7 +21,7 @@ namespace PGMS_Form
                 return;
             }
 
-             Application.Run(new Login());
+            Application.Run(new Login());
         }
     }
 }
