@@ -75,7 +75,9 @@
             Controls.Add(userBtn);
             Controls.Add(label1);
             Controls.Add(adminBtn);
-            Margin = new Padding(2, 2, 2, 2);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(2);
+            MaximizeBox = false;
             Name = "Login";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Pet Grooming Management System";
