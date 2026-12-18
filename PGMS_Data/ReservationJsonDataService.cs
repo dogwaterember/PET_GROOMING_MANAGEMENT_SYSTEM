@@ -80,7 +80,8 @@ namespace PGMS_Data
                 ReservationID = nextId.ToString(),
                 ReserveName = reservation.ReserveName?.Trim() ?? string.Empty,
                 ReservationDate = reservation.ReservationDate?.Trim() ?? string.Empty,
-                PetName = reservation.PetName?.Trim() ?? string.Empty
+                PetName = reservation.PetName?.Trim() ?? string.Empty,
+                ServiceType = reservation.ServiceType?.Trim() ?? string.Empty
             };
 
             reservationIDs.Add(newReservation);

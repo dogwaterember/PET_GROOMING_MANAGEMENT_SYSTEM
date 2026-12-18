@@ -10,7 +10,6 @@ namespace PGMS_Form
         private void adminBtn_Click(object sender, EventArgs e)
         {
             // ask for hardcoded key
-            Console.WriteLine("Hardcoded key check");
             using (var prompt = new AdminKeyForm())
             {
                 if (prompt.ShowDialog(this) != DialogResult.OK)

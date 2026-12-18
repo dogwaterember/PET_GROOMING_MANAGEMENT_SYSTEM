@@ -10,5 +10,6 @@ namespace PGMS_Data
         public string ReserveName { get; set; } = string.Empty;
         public string PetName { get; set; } = string.Empty;
         public string ReservationDate { get; set; } = string.Empty;
+        public string ServiceType { get; set; } = string.Empty;
     }
 }

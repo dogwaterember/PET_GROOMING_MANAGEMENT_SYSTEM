@@ -53,7 +53,7 @@
             // txtName
             // 
             txtName.Location = new Point(92, 22);
-            txtName.Margin = new Padding(2, 2, 2, 2);
+            txtName.Margin = new Padding(2);
             txtName.MaxLength = 150;
             txtName.Name = "txtName";
             txtName.Size = new Size(278, 23);
@@ -62,7 +62,7 @@
             // txtPetName
             // 
             txtPetName.Location = new Point(92, 46);
-            txtPetName.Margin = new Padding(2, 2, 2, 2);
+            txtPetName.Margin = new Padding(2);
             txtPetName.MaxLength = 150;
             txtPetName.Name = "txtPetName";
             txtPetName.Size = new Size(278, 23);
@@ -81,7 +81,7 @@
             // btnCancel
             // 
             btnCancel.Location = new Point(238, 138);
-            btnCancel.Margin = new Padding(2, 2, 2, 2);
+            btnCancel.Margin = new Padding(2);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(78, 20);
             btnCancel.TabIndex = 15;
@@ -101,9 +101,10 @@
             // 
             // cboReservationFor
             // 
+            cboReservationFor.DropDownStyle = ComboBoxStyle.DropDownList;
             cboReservationFor.FormattingEnabled = true;
             cboReservationFor.Location = new Point(122, 72);
-            cboReservationFor.Margin = new Padding(2, 2, 2, 2);
+            cboReservationFor.Margin = new Padding(2);
             cboReservationFor.Name = "cboReservationFor";
             cboReservationFor.Size = new Size(247, 23);
             cboReservationFor.TabIndex = 17;
@@ -111,7 +112,7 @@
             // dtpReservationDate
             // 
             dtpReservationDate.Location = new Point(130, 98);
-            dtpReservationDate.Margin = new Padding(2, 2, 2, 2);
+            dtpReservationDate.Margin = new Padding(2);
             dtpReservationDate.Name = "dtpReservationDate";
             dtpReservationDate.Size = new Size(239, 23);
             dtpReservationDate.TabIndex = 18;
@@ -129,7 +130,7 @@
             // btnSubmit
             // 
             btnSubmit.Location = new Point(92, 138);
-            btnSubmit.Margin = new Padding(2, 2, 2, 2);
+            btnSubmit.Margin = new Padding(2);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.Size = new Size(78, 20);
             btnSubmit.TabIndex = 20;
@@ -154,7 +155,7 @@
             Controls.Add(txtName);
             Controls.Add(lblName);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "ReservationForm";
@@ -170,15 +171,10 @@
         private TextBox txtPetName;
         private Label lblPetName;
         private Label lblReservationDate;
-        private Label label2;
-        private DateTimePicker dateTimePicker1;
-        private ComboBox comboBox1;
-        private Button button1;
         private Button btnCancel;
         private Label lblReservationFor;
         private ComboBox cboReservationFor;
         private DateTimePicker dtpReservationDate;
         private Button btnSubmit;
-        private Label label4;
     }
 }

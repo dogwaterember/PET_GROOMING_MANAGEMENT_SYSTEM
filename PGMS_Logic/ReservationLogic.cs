@@ -7,14 +7,32 @@ namespace PGMS_Logic
     {
         private readonly ReservationJsonDataService _dataService = new ReservationJsonDataService();
 
+        private static readonly string[] _serviceTypes =
+        {
+            "Bath & Blowdry",
+            "Full Grooming Package",
+            "Basic Hygiene Groom",
+            "Haircut / Trim Services",
+            "Dematting Service",
+            "Additional Services"
+        };
+
+        public IReadOnlyList<string> GetServiceTypes()
+        {
+            return _serviceTypes;
+        }
+
         // The form calls this first before the confirmation prompt.
-        public (bool IsValid, string Message) Validate(string petName, string parentName, DateTime reservationDate)
+        public (bool IsValid, string Message) Validate(string petName, string parentName, string? serviceType, DateTime reservationDate)
         {
             if (string.IsNullOrWhiteSpace(petName))
                 return (false, "Please enter your pet's name.");
 
             if (string.IsNullOrWhiteSpace(parentName))
                 return (false, "Please enter your name.");
+
+            if (string.IsNullOrWhiteSpace(serviceType) || !_serviceTypes.Contains(serviceType))
+                return (false, "Please choose a grooming service.");
 
             if (reservationDate.Date < DateTime.Today)
                 return (false, "The reservation date cannot be in the past.");
@@ -23,9 +41,9 @@ namespace PGMS_Logic
         }
 
         // Validates again, then saves. Returns a message the form can show as-is.
-        public (bool Success, string Message) SubmitReservation(string petName, string parentName, DateTime reservationDate)
+        public (bool Success, string Message) SubmitReservation(string petName, string parentName, string? serviceType, DateTime reservationDate)
         {
-            var check = Validate(petName, parentName, reservationDate);
+            var check = Validate(petName, parentName, serviceType, reservationDate);
             if (!check.IsValid)
                 return (false, check.Message);
 
@@ -33,6 +51,7 @@ namespace PGMS_Logic
             {
                 PetName = petName.Trim(),
                 ReserveName = parentName.Trim(),
+                ServiceType = serviceType!,
                 ReservationDate = reservationDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)
             };
 
