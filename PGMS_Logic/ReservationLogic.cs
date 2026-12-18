@@ -70,5 +70,87 @@ namespace PGMS_Logic
                 ? (true, "Your reservation has been saved.")
                 : (false, "Something went wrong while saving your reservation.");
         }
+
+        // Admin: status workflow
+
+        public const string StatusPending = "Pending";
+        public const string StatusConfirmed = "Confirmed";
+        public const string StatusCompleted = "Completed";
+        public const string StatusCancelled = "Cancelled";
+
+        // The whole workflow in one place. Edit here to change the rules.
+        private static readonly Dictionary<string, string[]> _allowedTransitions = new()
+        {
+            { StatusPending,   new[] { StatusConfirmed, StatusCancelled } },
+            { StatusConfirmed, new[] { StatusCompleted, StatusCancelled } },
+            { StatusCompleted, Array.Empty<string>() },
+            { StatusCancelled, Array.Empty<string>() }
+        };
+
+        // Feeds the admin grid. Same (Success, Message) style as LoadServiceTypes.
+        public (bool Success, string Message, List<Reservation> Reservations) GetAllReservations()
+        {
+            try
+            {
+                var list = _dataService.RetrieveAllReservations();
+                return (true, string.Empty, list);
+            }
+            catch (Exception)
+            {
+                return (false, "Could not load reservations from the database.", new List<Reservation>());
+            }
+        }
+
+        // The form uses this to enable only the valid buttons.
+        public IReadOnlyList<string> GetAllowedNextStatuses(string currentStatus)
+        {
+            return _allowedTransitions.TryGetValue(currentStatus, out var next)
+                ? next
+                : Array.Empty<string>();
+        }
+
+        // Checks the reservation exists and the change is allowed, then saves.
+        public (bool Success, string Message) ChangeStatus(int reservationId, string newStatus)
+        {
+            try
+            {
+                string? current = _dataService.RetrieveStatus(reservationId);
+
+                if (current == null)
+                    return (false, "That reservation no longer exists.");
+
+                if (!GetAllowedNextStatuses(current).Contains(newStatus))
+                    return (false, $"A {current} reservation cannot be changed to {newStatus}.");
+
+                bool saved = _dataService.UpdateStatus(reservationId, newStatus);
+
+                return saved
+                    ? (true, $"Reservation marked as {newStatus}.")
+                    : (false, "Something went wrong while updating the reservation.");
+            }
+            catch (Exception)
+            {
+                return (false, "Could not connect to the database. Please try again later.");
+            }
+        }
+
+        // Filtering
+
+        public const string FilterAll = "All";
+
+        // The filter dropdown's items, so the Form never hardcodes status names.
+        public IReadOnlyList<string> GetStatusFilterOptions()
+        {
+            return new[] { FilterAll, StatusPending, StatusConfirmed, StatusCompleted, StatusCancelled };
+        }
+
+        // Returns a new list; the original stays untouched.
+        public List<Reservation> FilterByStatus(List<Reservation> reservations, string filter)
+        {
+            if (filter == FilterAll)
+                return reservations.ToList();
+
+            return reservations.Where(r => r.Status == filter).ToList();
+        }
     }
 }

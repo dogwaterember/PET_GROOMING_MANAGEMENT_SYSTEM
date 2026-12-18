@@ -1,37 +1,63 @@
+using PGMS_Logic;
+
 namespace PGMS_Form
 {
     public partial class Login : Form
     {
+        private readonly UserLogic _logic = new UserLogic();
+
         public Login()
         {
             InitializeComponent();
         }
 
-        private void adminBtn_Click(object sender, EventArgs e)
+        private void btnLogin_Click(object sender, EventArgs e)
         {
-            // ask for hardcoded key
-            using (var prompt = new AdminKeyForm())
+            var result = _logic.Login(txtUsername.Text, txtPassword.Text);
+
+            if (!result.Success || result.Account == null)
             {
-                if (prompt.ShowDialog(this) != DialogResult.OK)
-                    return;
+                MessageBox.Show(result.Message, "Login failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtPassword.Clear();
+                txtPassword.Focus();
+                return;
             }
 
+            // Clear the boxes so they're empty when we come back after logout.
+            txtUsername.Clear();
+            txtPassword.Clear();
+
             Hide();
-            using (var dashboard = new AdminDashboard())
+            if (result.Account.Role == UserLogic.RoleAdmin)
             {
-                dashboard.ShowDialog();
+                using (var dashboard = new AdminDashboard())
+                {
+                    dashboard.ShowDialog();
+                }
+            }
+            else
+            {
+                using (var dashboard = new UserDashboard())
+                {
+                    dashboard.ShowDialog();
+                }
             }
             Show();
         }
 
-        private void userBtn_Click(object sender, EventArgs e)
+        private void btnRegister_Click(object sender, EventArgs e)
         {
-            Hide();
-            using (var dashboard = new UserDashboard())
+            using (var form = new RegisterForm())
             {
-                dashboard.ShowDialog();
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    // Save them a step: fill in the username they just created.
+                    txtUsername.Text = form.RegisteredUsername;
+                    txtPassword.Focus();
+                }
             }
-            Show();
         }
     }
 }

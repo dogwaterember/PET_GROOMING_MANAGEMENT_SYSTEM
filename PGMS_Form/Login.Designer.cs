@@ -2,15 +2,8 @@
 {
     partial class Login
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,61 +15,96 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            adminBtn = new Button();
-            label1 = new Label();
-            userBtn = new Button();
+            lblTitle = new Label();
+            lblUsername = new Label();
+            txtUsername = new TextBox();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            btnLogin = new Button();
+            btnRegister = new Button();
             SuspendLayout();
             // 
-            // adminBtn
+            // lblTitle
             // 
-            adminBtn.Location = new Point(167, 82);
-            adminBtn.Margin = new Padding(10, 9, 10, 9);
-            adminBtn.Name = "adminBtn";
-            adminBtn.Size = new Size(78, 20);
-            adminBtn.TabIndex = 0;
-            adminBtn.Text = "Admin";
-            adminBtn.UseVisualStyleBackColor = true;
-            adminBtn.Click += adminBtn_Click;
+            lblTitle.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTitle.Location = new Point(0, 15);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(360, 30);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Please log in";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // label1
+            // lblUsername
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(116, 6);
-            label1.Margin = new Padding(10, 9, 10, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(171, 21);
-            label1.TabIndex = 2;
-            label1.Text = "Choose a login method";
+            lblUsername.AutoSize = true;
+            lblUsername.Location = new Point(30, 68);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(63, 15);
+            lblUsername.TabIndex = 1;
+            lblUsername.Text = "Username:";
             // 
-            // userBtn
+            // txtUsername
             // 
-            userBtn.Location = new Point(167, 43);
-            userBtn.Margin = new Padding(10, 9, 10, 9);
-            userBtn.Name = "userBtn";
-            userBtn.Size = new Size(78, 20);
-            userBtn.TabIndex = 3;
-            userBtn.Text = "User";
-            userBtn.UseVisualStyleBackColor = true;
-            userBtn.Click += userBtn_Click;
+            txtUsername.Location = new Point(110, 65);
+            txtUsername.MaxLength = 50;
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(220, 23);
+            txtUsername.TabIndex = 2;
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.Location = new Point(30, 103);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(60, 15);
+            lblPassword.TabIndex = 3;
+            lblPassword.Text = "Password:";
+            // 
+            // txtPassword
+            // 
+            txtPassword.Location = new Point(110, 100);
+            txtPassword.MaxLength = 100;
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(220, 23);
+            txtPassword.TabIndex = 4;
+            txtPassword.UseSystemPasswordChar = true;
+            // 
+            // btnLogin
+            // 
+            btnLogin.Location = new Point(110, 143);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(105, 28);
+            btnLogin.TabIndex = 5;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
+            // 
+            // btnRegister
+            // 
+            btnRegister.Location = new Point(225, 143);
+            btnRegister.Name = "btnRegister";
+            btnRegister.Size = new Size(105, 28);
+            btnRegister.TabIndex = 6;
+            btnRegister.Text = "Register";
+            btnRegister.UseVisualStyleBackColor = true;
+            btnRegister.Click += btnRegister_Click;
             // 
             // Login
             // 
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(405, 116);
-            Controls.Add(userBtn);
-            Controls.Add(label1);
-            Controls.Add(adminBtn);
+            ClientSize = new Size(360, 195);
+            Controls.Add(btnRegister);
+            Controls.Add(btnLogin);
+            Controls.Add(txtPassword);
+            Controls.Add(lblPassword);
+            Controls.Add(txtUsername);
+            Controls.Add(lblUsername);
+            Controls.Add(lblTitle);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(2);
             MaximizeBox = false;
             Name = "Login";
             StartPosition = FormStartPosition.CenterScreen;
@@ -87,8 +115,12 @@
 
         #endregion
 
-        private Button adminBtn;
-        private Label label1;
-        private Button userBtn;
+        private Label lblTitle;
+        private Label lblUsername;
+        private TextBox txtUsername;
+        private Label lblPassword;
+        private TextBox txtPassword;
+        private Button btnLogin;
+        private Button btnRegister;
     }
 }
