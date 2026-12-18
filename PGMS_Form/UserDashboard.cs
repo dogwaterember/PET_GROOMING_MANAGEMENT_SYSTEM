@@ -5,14 +5,17 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using PGMS_Logic;
 
 namespace PGMS_Form
 {
     public partial class UserDashboard : Form
     {
-        public UserDashboard()
+        private readonly LoggedInUser _account;
+        public UserDashboard(LoggedInUser account)
         {
             InitializeComponent();
+            _account = account;
         }
 
         private void btnReservation_Click(object sender, EventArgs e)
@@ -25,8 +28,10 @@ namespace PGMS_Form
 
         private void btnShop_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Under construction", "Shop",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (var form = new ShopForm(_account))
+            {
+                form.ShowDialog(this);
+            }    
         }
 
         private void btnAbout_Click(object sender, EventArgs e)

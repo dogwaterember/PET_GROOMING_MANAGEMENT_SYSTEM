@@ -25,21 +25,25 @@ namespace PGMS_Form
                 return;
             }
 
+            LoggedInUser account = result.Account;
+
             // Clear the boxes so they're empty when we come back after logout.
             txtUsername.Clear();
             txtPassword.Clear();
 
             Hide();
-            // dashboard set to open based on the returned result (role)
-            Form dashboard = result.Account.Role == UserLogic.RoleAdmin
+
+            // The role decides which screen opens; the username goes in the title bar.
+            Form dashboard = account.Role == UserLogic.RoleAdmin
                 ? new AdminDashboard()
-                : new UserDashboard();
+                : new UserDashboard(account);
 
             using (dashboard)
             {
-                dashboard.Text += $" ({result.Account.Username})";
+                dashboard.Text += $" ({account.Username})";
                 dashboard.ShowDialog();
             }
+
             Show();
         }
 
